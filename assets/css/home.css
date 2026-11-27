@@ -595,7 +595,8 @@ a { color: inherit; text-underline-offset: .22em; }
 }
 
 @media (max-width: 56rem) {
-  .work-card { position: static; grid-template-columns: minmax(0, 1fr); }
+  html, body { overflow-x: hidden; }
+  .work-card { position: relative; top: auto; grid-template-columns: minmax(0, 1fr); }
   .work-card > .vg { min-height: 16rem; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-grid { grid-template-columns: minmax(0, 1fr); }
@@ -655,6 +656,7 @@ a { color: inherit; text-underline-offset: .22em; }
   .service-card, .service-card:nth-child(odd) { justify-self: stretch; width: auto; scroll-snap-align: start; }
   .section:not(.section-dark) .work-swipe { color: var(--muted); }
   .section:not(.section-dark) .work-count { color: var(--ink); }
+  .work-grid, .service-list { position: relative; }
   .work-grid {
     grid-auto-flow: column;
     grid-auto-columns: 88%;
