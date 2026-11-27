@@ -688,7 +688,11 @@ a { color: inherit; text-underline-offset: .22em; }
   .lp-bowl { width: 4.5rem; }
   .vg-clip, .vg-qr, .vg-profit { grid-template-columns: minmax(0, 1fr); justify-items: center; }
 
-  .hero-inner { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto auto; min-height: min(100svh, 43rem); padding-top: 7rem; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto minmax(1.5rem, 1.6fr) auto; align-items: start; gap: 0; min-height: 100vh; min-height: 100svh; padding-top: 5.5rem; }
+  .hero-intro { grid-row: 2; }
+  .hero-tags { grid-row: 3; margin: 2rem 0 0; }
+  .hero-inner > .wordmark { grid-row: 5; }
+  .hero-title { font-size: clamp(2.6rem, 11.5vw, 3.6rem); }
   .wordmark { font-size: 27vw; }
   .hero-glow span:first-child { width: 85vw; }
   .statement-row { grid-template-columns: minmax(0, 1fr); }

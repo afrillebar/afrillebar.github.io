@@ -38,12 +38,18 @@ document.querySelectorAll("[data-deck]").forEach((deck) => {
 });
 
 const hero = document.querySelector(".hero");
-hero?.addEventListener("pointermove", (event) => {
+const moveGlow = (x, y) => {
   const box = hero.getBoundingClientRect();
-  hero.style.setProperty("--mx", event.clientX - box.left + "px");
-  hero.style.setProperty("--my", event.clientY - box.top + "px");
-});
-hero?.addEventListener("pointerleave", () => {
+  hero.style.setProperty("--mx", x - box.left + "px");
+  hero.style.setProperty("--my", y - box.top + "px");
+};
+hero?.addEventListener("pointermove", (event) => moveGlow(event.clientX, event.clientY));
+// Touch scrolling cancels pointer events, so follow the finger through touch events too.
+const followTouch = (event) => moveGlow(event.touches[0].clientX, event.touches[0].clientY);
+hero?.addEventListener("touchstart", followTouch, { passive: true });
+hero?.addEventListener("touchmove", followTouch, { passive: true });
+hero?.addEventListener("pointerleave", (event) => {
+  if (event.pointerType !== "mouse") return;
   hero.style.removeProperty("--mx");
   hero.style.removeProperty("--my");
 });
